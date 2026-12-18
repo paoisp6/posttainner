@@ -1,0 +1,4 @@
++ docker swarm join --token SWMTKN-1-REDACTED 192.168.52.129:2377 --advertise-addr 192.168.52.21
+This node joined a swarm as a worker.
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} live={{.LiveRestoreEnabled}}'
+swarm=active live=false

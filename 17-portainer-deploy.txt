@@ -1,0 +1,109 @@
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Creating network portainer_agent_network
+Creating service portainer_agent
+Creating service portainer_portainer
+t=5s portainer_agent 0/2
+portainer_portainer 0/1
+t=10s portainer_agent 0/2
+portainer_portainer 0/1
+t=15s portainer_agent 0/2
+portainer_portainer 0/1
+t=20s portainer_agent 0/2
+portainer_portainer 0/1
+t=25s portainer_agent 0/2
+portainer_portainer 0/1
+t=30s portainer_agent 0/2
+portainer_portainer 0/1
+t=35s portainer_agent 0/2
+portainer_portainer 0/1
+t=40s portainer_agent 0/2
+portainer_portainer 0/1
+t=45s portainer_agent 0/2
+portainer_portainer 0/1
+t=50s portainer_agent 1/2
+portainer_portainer 0/1
+t=55s portainer_agent 1/2
+portainer_portainer 0/1
+t=60s portainer_agent 1/2
+portainer_portainer 0/1
+t=65s portainer_agent 1/2
+portainer_portainer 0/1
+t=70s portainer_agent 1/2
+portainer_portainer 0/1
+t=75s portainer_agent 1/2
+portainer_portainer 0/1
+t=80s portainer_agent 1/2
+portainer_portainer 0/1
+t=85s portainer_agent 1/2
+portainer_portainer 0/1
+t=90s portainer_agent 1/2
+portainer_portainer 0/1
+t=95s portainer_agent 1/2
+portainer_portainer 0/1
+t=100s portainer_agent 1/2
+portainer_portainer 0/1
+t=105s portainer_agent 1/2
+portainer_portainer 0/1
+t=110s portainer_agent 1/2
+portainer_portainer 0/1
+t=115s portainer_agent 1/2
+portainer_portainer 0/1
+t=120s portainer_agent 1/2
+portainer_portainer 0/1
+t=125s portainer_agent 1/2
+portainer_portainer 0/1
+t=130s portainer_agent 1/2
+portainer_portainer 0/1
+t=135s portainer_agent 1/2
+portainer_portainer 0/1
+t=140s portainer_agent 1/2
+portainer_portainer 0/1
+t=145s portainer_agent 1/2
+portainer_portainer 0/1
+t=150s portainer_agent 1/2
+portainer_portainer 0/1
+t=155s portainer_agent 1/2
+portainer_portainer 0/1
+t=160s portainer_agent 1/2
+portainer_portainer 0/1
+t=165s portainer_agent 1/2
+portainer_portainer 0/1
+t=170s portainer_agent 1/2
+portainer_portainer 0/1
+t=175s portainer_agent 1/2
+portainer_portainer 0/1
+t=180s portainer_agent 1/2
+portainer_portainer 0/1
+t=185s portainer_agent 1/2
+portainer_portainer 0/1
+t=190s portainer_agent 1/2
+portainer_portainer 0/1
+t=195s portainer_agent 1/2
+portainer_portainer 0/1
+t=200s portainer_agent 1/2
+portainer_portainer 0/1
+t=205s portainer_agent 1/2
+portainer_portainer 0/1
+t=210s portainer_agent 1/2
+portainer_portainer 0/1
+t=215s portainer_agent 1/2
+portainer_portainer 0/1
+t=220s portainer_agent 2/2
+portainer_portainer 0/1
+t=225s portainer_agent 2/2
+portainer_portainer 0/1
+t=230s portainer_agent 2/2
+portainer_portainer 0/1
+t=235s portainer_agent 2/2
+portainer_portainer 0/1
+t=240s portainer_agent 2/2
+portainer_portainer 1/1
+ID             NAME                  MODE         REPLICAS   IMAGE                        PORTS
+6w5lgrw8jfhs   portainer_agent       global       2/2        portainer/agent:lts          
+t7rhaonnspc5   portainer_portainer   replicated   1/1        portainer/portainer-ce:lts   *:9443->9443/tcp
+portainer_agent.kibzkj64c6jcgds8v5qx4x3wn lab-server Running 24 seconds ago
+portainer_agent.qyfg5kd0wu8q55lmpm1y25vp5 swarm-node1 Running 3 minutes ago
+total 40
+brw------- 1 root root 253, 0 Dec  7 16:39 backingFsBlockDev
+-rw------- 1 root root  32768 Dec  7 16:58 metadata.db

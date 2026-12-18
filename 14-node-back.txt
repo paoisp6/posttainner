@@ -1,0 +1,9 @@
+lab-server Ready Active Leader
+swarm-node1 Ready Active 
+=== force update to spread ===
+shop_whoami
+      2 lab-server
+      2 swarm-node1
+ID             NAME          MODE         REPLICAS   IMAGE                    PORTS
+6jjwxlq757ro   shop_web      replicated   2/2        nginx:1.27-alpine        *:8089->80/tcp
+e74qjyr9pthg   shop_whoami   replicated   4/4        traefik/whoami:v1.10.2   *:8088->80/tcp

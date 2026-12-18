@@ -1,0 +1,2 @@
+configuration OK
+swarm=inactive live-restore=true

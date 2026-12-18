@@ -1,0 +1,19 @@
++ docker swarm init --advertise-addr 192.168.52.129 --default-addr-pool 10.20.0.0/16
+Swarm initialized: current node (kibzkj64c6jcgds8v5qx4x3wn) is now a manager.
+
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-REDACTED 192.168.52.129:2377
+
+To add a manager to this swarm, run 'docker swarm join-token manager' and follow the instructions.
++ docker swarm join-token worker
+To add a worker to this swarm, run the following command:
+
+    docker swarm join --token SWMTKN-1-REDACTED 192.168.52.129:2377
+
++ docker swarm join-token -q worker
++ docker node ls
+ID                            HOSTNAME     STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+kibzkj64c6jcgds8v5qx4x3wn *   lab-server   Ready     Active         Leader           29.10.1
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} managers={{.Swarm.Managers}} nodes={{.Swarm.Nodes}}'
+swarm=active managers=1 nodes=1

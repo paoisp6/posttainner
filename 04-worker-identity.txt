@@ -1,0 +1,83 @@
++ cat
++ cp /etc/netplan/01-static.yaml /etc/netplan/00-installer-config.yaml
++ chmod 600 /etc/netplan/01-static.yaml /etc/netplan/00-installer-config.yaml
++ hostnamectl set-hostname swarm-node1
+Failed to connect to bus: No such file or directory
++ cat
++ rm -f /etc/machine-id /var/lib/dbus/machine-id
++ systemd-machine-id-setup
+Initializing machine ID from random generator.
++ rm -f /etc/ssh/ssh_host_dsa_key /etc/ssh/ssh_host_dsa_key.pub /etc/ssh/ssh_host_ecdsa_key /etc/ssh/ssh_host_ecdsa_key.pub /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub /etc/ssh/ssh_host_rsa_key /etc/ssh/ssh_host_rsa_key.pub
++ ssh-keygen -A
+ssh-keygen: generating new host keys: RSA DSA ECDSA ED25519 
++ systemctl restart ssh
++ cd /root/registry
++ docker compose down
+ Container registry-registry-1 Stopping 
+ Container registry-registry-1 Stopped 
+ Container registry-registry-1 Removing 
+ Container registry-registry-1 Removed 
+ Network registry_default Removing 
+ Network registry_default Removed 
++ cd /root/shop
++ docker compose down
++ netplan generate
++ echo '=== hostname ==='
+=== hostname ===
++ hostnamectl --static
+lab-server
++ echo '=== machine-id ==='
+=== machine-id ===
++ cat /etc/machine-id
+26832b5f7b574411b7c8d659815b06e9
++ echo '=== ssh keys ==='
+=== ssh keys ===
++ ls -l /etc/ssh/ssh_host_dsa_key /etc/ssh/ssh_host_dsa_key.pub /etc/ssh/ssh_host_ecdsa_key /etc/ssh/ssh_host_ecdsa_key.pub /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub /etc/ssh/ssh_host_rsa_key /etc/ssh/ssh_host_rsa_key.pub
+-rw------- 1 root root 1381 Dec  7 16:35 /etc/ssh/ssh_host_dsa_key
+-rw-r--r-- 1 root root  605 Dec  7 16:35 /etc/ssh/ssh_host_dsa_key.pub
+-rw------- 1 root root  505 Dec  7 16:35 /etc/ssh/ssh_host_ecdsa_key
+-rw-r--r-- 1 root root  177 Dec  7 16:35 /etc/ssh/ssh_host_ecdsa_key.pub
+-rw------- 1 root root  411 Dec  7 16:35 /etc/ssh/ssh_host_ed25519_key
+-rw-r--r-- 1 root root   97 Dec  7 16:35 /etc/ssh/ssh_host_ed25519_key.pub
+-rw------- 1 root root 2602 Dec  7 16:35 /etc/ssh/ssh_host_rsa_key
+-rw-r--r-- 1 root root  569 Dec  7 16:35 /etc/ssh/ssh_host_rsa_key.pub
++ echo '=== netplan ==='
+=== netplan ===
++ cat /etc/netplan/01-static.yaml
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    ens33:
+      dhcp4: false
+      addresses:
+        - 192.168.52.21/24
+      routes:
+        - to: default
+          via: 192.168.52.2
+      nameservers:
+        addresses: [192.168.52.129]
+        search: [lab.la]
++ echo '=== docker ==='
+=== docker ===
++ systemctl is-active docker
+active
++ docker info --format 'live-restore={{.LiveRestoreEnabled}} swarm={{.Swarm.LocalNodeState}}'
+live-restore=false swarm=inactive
++ echo '=== containers ==='
+=== containers ===
++ docker ps -a --format '{{.Names}} {{.Status}}'
++ echo '=== ufw ==='
+=== ufw ===
++ ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] OpenSSH                    ALLOW IN    Anywhere                  
+[ 2] 2377/tcp                   ALLOW IN    192.168.52.0/24           
+[ 3] 7946/tcp                   ALLOW IN    192.168.52.0/24           
+[ 4] 7946/udp                   ALLOW IN    192.168.52.0/24           
+[ 5] 4789/udp                   ALLOW IN    192.168.52.0/24           
+[ 6] OpenSSH (v6)               ALLOW IN    Anywhere (v6)             
+

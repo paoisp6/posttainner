@@ -1,0 +1,23 @@
+ID             NAME          MODE         REPLICAS   IMAGE                    PORTS
+6jjwxlq757ro   shop_web      replicated   2/2        nginx:1.27-alpine        *:8089->80/tcp
+e74qjyr9pthg   shop_whoami   replicated   4/4        traefik/whoami:v1.10.1   *:8088->80/tcp
+NAME            NODE          CURRENT STATE
+shop_whoami.1   lab-server    Running about a minute ago
+shop_whoami.2   swarm-node1   Running about a minute ago
+shop_whoami.3   lab-server    Running about a minute ago
+shop_whoami.4   swarm-node1   Running about a minute ago
+=== replication by node ===
+      2 lab-server
+      2 swarm-node1
+=== curl locally 8088 x6 ===
+Hostname: c59d2fddb3da
+Hostname: 0067a02e1909
+Hostname: 1ce1b68a5afe
+Hostname: 6ac7f41e5f89
+Hostname: c59d2fddb3da
+Hostname: 0067a02e1909
+=== curl locally 8089 ===
+web=200
+=== containers on manager ===
+c59d2fddb3da shop_whoami.1.r24hcc6jlxr5ctafaij53k65a
+0067a02e1909 shop_whoami.3.y8ajl10t7l462fg1k0fn1zag4

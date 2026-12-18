@@ -1,0 +1,71 @@
++ echo '=== before cleanup ==='
+=== before cleanup ===
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} live-restore={{.LiveRestoreEnabled}}'
+swarm=active live-restore=false
++ cat /etc/docker/daemon.json
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "live-restore": false,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "default-address-pools": [ { "base": "172.30.0.0/16", "size": 24 } ]
+}
++ echo '--- backup file ---'
+--- backup file ---
++ ls -l /etc/docker/daemon.json.bak-lab18b
+ls: cannot access '/etc/docker/daemon.json.bak-lab18b': No such file or directory
++ cat /etc/docker/daemon.json.bak-lab18b
+cat: /etc/docker/daemon.json.bak-lab18b: No such file or directory
++ echo '=== stack rm ==='
+=== stack rm ===
++ docker stack rm portainer shop
+Removing service portainer_agent
+Removing service portainer_portainer
+Removing network portainer_agent_network
+Removing service shop_vault
+Removing service shop_web
+Removing service shop_whoami
+Removing network shop_default
++ sleep 20
++ docker stack ls
+NAME      SERVICES
++ echo '=== secret/volume rm ==='
+=== secret/volume rm ===
++ docker secret rm db_password
+db_password
++ docker volume rm portainer_portainer_data
+portainer_portainer_data
++ echo '=== node rm + leave ==='
+=== node rm + leave ===
++ docker node rm --force swarm-node1
+swarm-node1
++ docker swarm leave --force
+Node left the swarm.
++ echo '=== restore live-restore ==='
+=== restore live-restore ===
++ cp /etc/docker/daemon.json.bak-lab18b /etc/docker/daemon.json
+cp: cannot stat '/etc/docker/daemon.json.bak-lab18b': No such file or directory
++ dockerd --validate --config-file /etc/docker/daemon.json
+configuration OK
++ systemctl restart docker
++ sleep 5
++ echo '=== after cleanup ==='
+=== after cleanup ===
++ cat /etc/docker/daemon.json
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "live-restore": false,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "default-address-pools": [ { "base": "172.30.0.0/16", "size": 24 } ]
+}
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} live-restore={{.LiveRestoreEnabled}}'
+swarm=inactive live-restore=false
++ docker ps --format '{{.Names}}'
++ head
++ echo '=== registry container state ==='
+=== registry container state ===
++ docker ps -a --filter name=registry --format '{{.Names}} {{.Status}}'
+registry-registry-1 Exited (2) 38 minutes ago

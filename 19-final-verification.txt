@@ -1,0 +1,31 @@
+=== 0. portainer scale confirm (6/6) ===
+ID             NAME          MODE         REPLICAS   IMAGE                    PORTS
+e74qjyr9pthg   shop_whoami   replicated   6/6        traefik/whoami:v1.10.2   *:8088->80/tcp
+      3 lab-server
+      3 swarm-node1
+
+=== 1. cluster ===
+lab-server Ready Active Leader
+swarm-node1 Ready Active 
+=== 2. services ===
+shop_vault replicated 1/1
+shop_web replicated 2/2
+shop_whoami replicated 6/6
+=== 3. tasks on both nodes ===
+      3 lab-server
+      3 swarm-node1
+=== 4. last update rolled back ===
+
+template parsing error: template: :1:15: executing "" at <.UpdateStatus.State>: map has no entry for key "UpdateStatus"
+=== 5. secret is readable only inside ===
+REDACTED_SECRET
+=== 6. portainer ===
+portainer_agent global 2/2
+portainer_portainer replicated 1/1
+200
+
+=== extra: secret metadata (no value) ===
+db_password id=1sbqbp6tcj21rxqgg98tj3cyi
+=== extra: stack files ===
+-rw-r--r-- 1 root root 694 Dec  7 16:54 /root/swarm/portainer.yaml
+-rw-r--r-- 1 root root 786 Dec  7 16:53 /root/swarm/stack.yaml

@@ -1,0 +1,19 @@
++ cp /etc/docker/daemon.json /etc/docker/daemon.json.before-lab18b-restore
++ sed -i 's/"live-restore": false/"live-restore": true/' /etc/docker/daemon.json
++ cat /etc/docker/daemon.json
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "live-restore": true,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "default-address-pools": [ { "base": "172.30.0.0/16", "size": 24 } ]
+}
++ dockerd --validate --config-file /etc/docker/daemon.json
+configuration OK
++ systemctl restart docker
++ sleep 6
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} live-restore={{.LiveRestoreEnabled}}'
+swarm=inactive live-restore=true
++ docker ps --format '{{.Names}}'
++ head

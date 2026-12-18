@@ -1,0 +1,33 @@
+=== poll node status ===
+t=0s node=Ready running=[      2 lab-server       2 swarm-node1 ]
+t=2s node=Ready running=[      2 lab-server       2 swarm-node1 ]
+t=4s node=Down running=[      2 lab-server ]
+t=7s node=Down running=[      2 lab-server ]
+t=9s node=Down running=[      2 lab-server ]
+t=11s node=Down running=[      4 lab-server ]
+t=13s node=Down running=[      4 lab-server ]
+t=16s node=Down running=[      4 lab-server ]
+
+=== node ls ===
+lab-server Ready Active Leader
+swarm-node1 Down Active 
+=== whoami all tasks ===
+shop_whoami.1 lab-server Running about a minute ago 
+shop_whoami.1 lab-server Shutdown about a minute ago 
+shop_whoami.1 swarm-node1 Shutdown 2 minutes ago 
+shop_whoami.1 lab-server Shutdown 4 minutes ago 
+shop_whoami.2 lab-server Running 5 seconds ago 
+shop_whoami.2 swarm-node1 Running about a minute ago 
+shop_whoami.2 lab-server Shutdown about a minute ago 
+shop_whoami.2 swarm-node1 Shutdown 2 minutes ago 
+shop_whoami.2 swarm-node1 Shutdown 4 minutes ago 
+shop_whoami.3 lab-server Running about a minute ago 
+shop_whoami.3 lab-server Shutdown about a minute ago 
+shop_whoami.3 lab-server Shutdown 5 minutes ago 
+=== whoami running per node ===
+      4 lab-server
+=== local containers ===
+456b83a1edb0 shop_whoami.2.dqucbj4zermd2dnyenhztbea7
+0671e3b51b1c shop_whoami.4.gq9wgfr1tcd6rtjd08gooyz7b
+4f99cba18f73 shop_whoami.1.ntmz22ymyy1cmj897tsck6rjx
+5591556ff432 shop_whoami.3.5px74pbkt0hzx7gt8rcmuz98h

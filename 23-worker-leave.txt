@@ -1,0 +1,7 @@
++ docker info --format 'swarm={{.Swarm.LocalNodeState}}'
+swarm=active
++ docker swarm leave --force
+Node left the swarm.
++ sleep 2
++ docker info --format 'swarm={{.Swarm.LocalNodeState}} live-restore={{.LiveRestoreEnabled}}'
+swarm=inactive live-restore=false

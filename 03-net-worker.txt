@@ -1,0 +1,46 @@
+=== hostname ===
+swarm-node1
+swarm-node1.lab.la
+=== addr ===
+ens33            UP             192.168.52.21/24 fe80::20c:29ff:fe7d:fd21/64 
+=== route ===
+default via 192.168.52.2 dev ens33 proto static 
+172.30.0.0/24 dev docker0 proto kernel scope link src 172.30.0.1 linkdown 
+192.168.52.0/24 dev ens33 proto kernel scope link src 192.168.52.21 
+=== dns ===
+192.168.52.129  lab-server.lab.la lab-server
+192.168.52.21   swarm-node1.lab.la swarm-node1
+192.168.52.129  registry.lab.la
+=== ping manager ===
+PING 192.168.52.129 (192.168.52.129) 56(84) bytes of data.
+64 bytes from 192.168.52.129: icmp_seq=1 ttl=64 time=0.757 ms
+64 bytes from 192.168.52.129: icmp_seq=2 ttl=64 time=0.525 ms
+
+--- 192.168.52.129 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1025ms
+rtt min/avg/max/mdev = 0.525/0.641/0.757/0.116 ms
+=== ping worker ===
+PING 192.168.52.21 (192.168.52.21) 56(84) bytes of data.
+64 bytes from 192.168.52.21: icmp_seq=1 ttl=64 time=0.065 ms
+64 bytes from 192.168.52.21: icmp_seq=2 ttl=64 time=0.110 ms
+
+--- 192.168.52.21 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.065/0.087/0.110/0.022 ms
+=== ping inet ===
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=65.0 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=95.3 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 65.005/80.170/95.336/15.165 ms
+PING ubuntu.com (185.125.190.29) 56(84) bytes of data.
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=1 ttl=128 time=282 ms
+64 bytes from website-content-cache-3.ps5.canonical.com (185.125.190.29): icmp_seq=2 ttl=128 time=275 ms
+
+--- ubuntu.com ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1001ms
+rtt min/avg/max/mdev = 275.235/278.683/282.132/3.448 ms
+=== docker ===
+swarm=inactive live=false

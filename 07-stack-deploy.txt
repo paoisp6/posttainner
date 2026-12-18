@@ -1,0 +1,36 @@
++ docker node ls
+ID                            HOSTNAME      STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+kibzkj64c6jcgds8v5qx4x3wn *   lab-server    Ready     Active         Leader           29.10.1
+qyfg5kd0wu8q55lmpm1y25vp5     swarm-node1   Ready     Active                          29.10.1
++ mkdir -p /root/swarm
++ cd /root/swarm
++ cat
++ docker stack deploy -c stack.yaml shop
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Creating network shop_default
+Creating service shop_whoami
+Creating service shop_web
++ sleep 45
++ docker stack services shop
+ID             NAME          MODE         REPLICAS   IMAGE                    PORTS
+6jjwxlq757ro   shop_web      replicated   2/2        nginx:1.27-alpine        *:8089->80/tcp
+e74qjyr9pthg   shop_whoami   replicated   2/4        traefik/whoami:v1.10.1   *:8088->80/tcp
++ echo '=== whoami tasks ==='
+=== whoami tasks ===
++ docker service ps shop_whoami --format 'table {{.Name}}\t{{.Node}}\t{{.CurrentState}}'
+NAME            NODE          CURRENT STATE
+shop_whoami.1   lab-server    Preparing 47 seconds ago
+shop_whoami.2   swarm-node1   Running 19 seconds ago
+shop_whoami.3   lab-server    Preparing 47 seconds ago
+shop_whoami.4   swarm-node1   Running 19 seconds ago
++ echo '=== web tasks ==='
+=== web tasks ===
++ docker service ps shop_web --format 'table {{.Name}}\t{{.Node}}\t{{.CurrentState}}'
+NAME         NODE          CURRENT STATE
+shop_web.1   swarm-node1   Running 41 seconds ago
+shop_web.2   swarm-node1   Running 41 seconds ago
++ echo '=== local containers ==='
+=== local containers ===
++ docker ps --format '{{.ID}} {{.Names}}'
++ head

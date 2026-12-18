@@ -1,0 +1,21 @@
+Fri Dec 18 07:06:26 AM UTC 2026
+=== nodes ===
+ID                            HOSTNAME      STATUS    AVAILABILITY   MANAGER STATUS   ENGINE VERSION
+w94xlkn4c07tulu14z3f5guaf *   lab-server    Ready     Active         Leader           29.10.1
+k05x4azr2jzc6nf49xmxp40ge     swarm-node1   Ready     Active                          29.10.1
+=== shop ===
+ID             NAME          MODE         REPLICAS   IMAGE                    PORTS
+pz1klbpom1de   shop_vault    replicated   1/1        alpine:3.20              
+96sw1vldse0e   shop_web      replicated   2/2        nginx:1.27-alpine        *:8089->80/tcp
+rs2fdute1yec   shop_whoami   replicated   4/4        traefik/whoami:v1.10.2   *:8088->80/tcp
+=== portainer ===
+ID             NAME                  MODE         REPLICAS   IMAGE                        PORTS
+tw818t74mepc   portainer_agent       global       2/2        portainer/agent:lts          
+v9bbzgtka3lg   portainer_portainer   replicated   1/1        portainer/portainer-ce:lts   *:9443->9443/tcp
+=== curl ===
+portainer=307
+whoami=200
+web=200
+=== secret ===
+ID                          NAME          DRIVER    CREATED          UPDATED
+duc9i9n8c5a7nkska72cww1zl   db_password             10 minutes ago   10 minutes ago

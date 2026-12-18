@@ -1,0 +1,66 @@
++ cd /root/shop
++ docker compose down
+ Container shop-api-1 Stopping 
+ Container shop-api-1 Stopped 
+ Container shop-api-1 Removing 
+ Container shop-api-1 Removed 
+ Container shop-db-1 Stopping 
+ Container shop-db-1 Stopped 
+ Container shop-db-1 Removing 
+ Container shop-db-1 Removed 
+ Network shop_edge Removing 
+ Network shop_backend Removing 
+ Network shop_edge Removed 
+ Network shop_backend Removed 
++ sed -i 's/"live-restore": true/"live-restore": false/' /etc/docker/daemon.json
++ cat /etc/docker/daemon.json
+{
+  "log-driver": "json-file",
+  "log-opts": { "max-size": "10m", "max-file": "3" },
+  "live-restore": false,
+  "userland-proxy": false,
+  "no-new-privileges": true,
+  "default-address-pools": [ { "base": "172.30.0.0/16", "size": 24 } ]
+}
++ dockerd --validate --config-file /etc/docker/daemon.json
+configuration OK
++ systemctl restart docker
++ sleep 5
++ docker info --format 'live-restore={{.LiveRestoreEnabled}} swarm={{.Swarm.LocalNodeState}}'
+live-restore=false swarm=inactive
++ ufw allow OpenSSH
+Skipping adding existing rule
+Skipping adding existing rule (v6)
++ for p in 2377/tcp 7946/tcp 7946/udp 4789/udp
++ ufw allow from 192.168.52.0/24 to any port 2377 proto tcp
+Rule added
++ for p in 2377/tcp 7946/tcp 7946/udp 4789/udp
++ ufw allow from 192.168.52.0/24 to any port 7946 proto tcp
+Rule added
++ for p in 2377/tcp 7946/tcp 7946/udp 4789/udp
++ ufw allow from 192.168.52.0/24 to any port 7946 proto udp
+Rule added
++ for p in 2377/tcp 7946/tcp 7946/udp 4789/udp
++ ufw allow from 192.168.52.0/24 to any port 4789 proto udp
+Rule added
++ ufw --force enable
+Firewall is active and enabled on system startup
++ ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] OpenSSH                    ALLOW IN    Anywhere                  
+[ 2] 2377/tcp                   ALLOW IN    192.168.52.0/24           
+[ 3] 7946/tcp                   ALLOW IN    192.168.52.0/24           
+[ 4] 7946/udp                   ALLOW IN    192.168.52.0/24           
+[ 5] 4789/udp                   ALLOW IN    192.168.52.0/24           
+[ 6] OpenSSH (v6)               ALLOW IN    Anywhere (v6)             
+
++ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           1.4Gi       404Mi       124Mi       1.0Mi       894Mi       856Mi
+Swap:          1.8Gi        27Mi       1.8Gi
++ docker --version
+Docker version 29.10.1, build c48360f
++ docker ps --format '{{.Names}}'

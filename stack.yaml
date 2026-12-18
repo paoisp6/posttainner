@@ -1,0 +1,40 @@
+services:
+  whoami:
+    image: traefik/whoami:v1.10.2
+    ports:
+      - "8088:80"
+    deploy:
+      replicas: 4
+      resources:
+        limits: { cpus: "0.25", memory: 64M }
+      restart_policy:
+        condition: on-failure
+      update_config:
+        parallelism: 1
+        delay: 10s
+        order: start-first
+        failure_action: rollback
+        monitor: 20s
+      rollback_config:
+        parallelism: 2
+
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8089:80"
+    deploy:
+      replicas: 2
+      placement:
+        constraints: [node.role == worker]
+
+  vault:
+    image: alpine:3.20
+    command: ["sleep", "infinity"]
+    secrets: [db_password]
+    deploy:
+      placement:
+        constraints: [node.role == manager]
+
+secrets:
+  db_password:
+    external: true

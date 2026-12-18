@@ -1,0 +1,44 @@
+=== hostname ===
+lab-server
+lab-server.lab.la
+=== addr ===
+ens33            UP             192.168.52.129/24 fe80::20c:29ff:fe7d:fd1f/64 
+=== route ===
+default via 192.168.52.2 dev ens33 proto static 
+172.30.0.0/24 dev br-0d3067097954 proto kernel scope link src 172.30.0.1 linkdown 
+172.30.1.0/24 dev docker0 proto kernel scope link src 172.30.1.1 linkdown 
+192.168.52.0/24 dev ens33 proto kernel scope link src 192.168.52.129 
+=== dns ===
+192.168.52.129  lab-server.lab.la lab-server
+192.168.52.129  registry.lab.la
+=== ping manager ===
+PING 192.168.52.129 (192.168.52.129) 56(84) bytes of data.
+64 bytes from 192.168.52.129: icmp_seq=1 ttl=64 time=0.071 ms
+64 bytes from 192.168.52.129: icmp_seq=2 ttl=64 time=0.072 ms
+
+--- 192.168.52.129 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1006ms
+rtt min/avg/max/mdev = 0.071/0.071/0.072/0.000 ms
+=== ping worker ===
+PING 192.168.52.21 (192.168.52.21) 56(84) bytes of data.
+64 bytes from 192.168.52.21: icmp_seq=1 ttl=64 time=0.570 ms
+64 bytes from 192.168.52.21: icmp_seq=2 ttl=64 time=0.432 ms
+
+--- 192.168.52.21 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1022ms
+rtt min/avg/max/mdev = 0.432/0.501/0.570/0.069 ms
+=== ping inet ===
+PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=128 time=45.5 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=128 time=48.4 ms
+
+--- 8.8.8.8 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1003ms
+rtt min/avg/max/mdev = 45.470/46.914/48.358/1.444 ms
+PING ubuntu.com (185.125.190.20) 56(84) bytes of data.
+
+--- ubuntu.com ping statistics ---
+2 packets transmitted, 0 received, 100% packet loss, time 1005ms
+
+=== docker ===
+swarm=inactive live=false

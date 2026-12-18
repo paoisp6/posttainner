@@ -1,0 +1,69 @@
+    image: traefik/whoami:v1.10.2
+    image: nginx:1.27-alpine
+=== start probe ===
+=== deploy v1.10.2 ===
+Since --detach=false was not specified, tasks will be created in the background.
+In a future release, --detach=false will become the default.
+Updating service shop_whoami (id: e74qjyr9pthgz1hcd3hlriwk9)
+Updating service shop_web (id: 6jjwxlq757rok1w1c7pdlcsza)
+=== wait for completed ===
+t=2s state=updating
+t=4s state=updating
+t=6s state=updating
+t=8s state=updating
+t=10s state=updating
+t=12s state=updating
+t=14s state=updating
+t=16s state=updating
+t=18s state=updating
+t=20s state=updating
+t=22s state=updating
+t=24s state=updating
+t=26s state=updating
+t=28s state=updating
+t=30s state=updating
+t=32s state=updating
+t=34s state=updating
+t=36s state=updating
+t=38s state=updating
+t=40s state=updating
+t=42s state=updating
+t=44s state=updating
+t=46s state=updating
+t=48s state=updating
+t=50s state=updating
+t=52s state=updating
+t=54s state=updating
+t=56s state=updating
+t=58s state=updating
+t=60s state=updating
+t=62s state=updating
+t=64s state=updating
+t=66s state=updating
+t=68s state=updating
+t=70s state=updating
+t=72s state=updating
+t=74s state=updating
+t=76s state=updating
+t=78s state=updating
+t=80s state=updating
+t=82s state=updating
+t=84s state=updating
+t=86s state=updating
+t=88s state=completed
+=== probe summary (http codes) ===
+    384 200
+=== total probes ===
+384
+=== tasks ===
+NAME                NODE          CURRENT STATE                 IMAGE
+shop_whoami.1       swarm-node1   Running 35 seconds ago        traefik/whoami:v1.10.2
+ \_ shop_whoami.1   lab-server    Shutdown 31 seconds ago       traefik/whoami:v1.10.1
+shop_whoami.2       swarm-node1   Running 46 seconds ago        traefik/whoami:v1.10.2
+ \_ shop_whoami.2   swarm-node1   Shutdown 43 seconds ago       traefik/whoami:v1.10.1
+shop_whoami.3       lab-server    Running about a minute ago    traefik/whoami:v1.10.2
+ \_ shop_whoami.3   lab-server    Shutdown about a minute ago   traefik/whoami:v1.10.1
+shop_whoami.4       lab-server    Running about a minute ago    traefik/whoami:v1.10.2
+ \_ shop_whoami.4   swarm-node1   Shutdown about a minute ago   traefik/whoami:v1.10.1
+=== service status ===
+state=completed image=traefik/whoami:v1.10.2@sha256:1474027c316661cdec87df2623e13a41e7e1ce0ba99c24917631de8f300b5420
